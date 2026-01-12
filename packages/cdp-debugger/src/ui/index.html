@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDP Debugger - Object Inspector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CDP Debugger - Object Inspector</h1>
+      <p class="subtitle">Connect to running Chrome and search for JavaScript objects</p>
+    </header>
+
+    <!-- Connection Section -->
+    <section class="section">
+      <h2>Connection</h2>
+      <div class="connection-controls">
+        <button id="connectBtn" class="btn btn-primary">Connect to Chrome</button>
+        <button id="disconnectBtn" class="btn btn-secondary" disabled>Disconnect</button>
+        <span id="connectionStatus" class="status">Not connected</span>
+      </div>
+      <div id="connectionInfo" class="info-box" style="display: none;"></div>
+    </section>
+
+    <!-- Pages Section -->
+    <section class="section" id="pagesSection" style="display: none;">
+      <h2>Browser Tabs</h2>
+      <button id="refreshPagesBtn" class="btn btn-small">Refresh Tabs</button>
+      <div id="pagesList" class="pages-list"></div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="section" id="searchSection" style="display: none;">
+      <h2>Search Objects</h2>
+      <div class="search-form">
+        <div class="form-group">
+          <label for="propertyName">Property Name:</label>
+          <input type="text" id="propertyName" placeholder="e.g., name, id, title">
+        </div>
+        <div class="form-group">
+          <label for="propertyValue">Property Value:</label>
+          <input type="text" id="propertyValue" placeholder="e.g., John, 123">
+        </div>
+        <div class="form-group">
+          <label for="className">Class Name:</label>
+          <input type="text" id="className" placeholder="e.g., User, Object, Array">
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="isRegex">
+            Use Regular Expression
+          </label>
+          <label>
+            <input type="checkbox" id="isCaseSensitive">
+            Case Sensitive
+          </label>
+        </div>
+        <button id="searchBtn" class="btn btn-primary">Search</button>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="section" id="resultsSection" style="display: none;">
+      <h2>Search Results</h2>
+      <div id="resultsInfo" class="results-info"></div>
+      <div id="results" class="results-container"></div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

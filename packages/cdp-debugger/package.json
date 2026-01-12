@@ -1,0 +1,25 @@
+{
+  "name": "cdp-debugger",
+  "version": "0.1.0",
+  "description": "CDP-based Chrome object debugger - MVP",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --inspect"
+  },
+  "keywords": [
+    "cdp",
+    "chrome-devtools-protocol",
+    "debugger",
+    "object-inspector"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}
